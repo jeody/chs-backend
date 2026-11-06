@@ -44,7 +44,7 @@ app.use(bodyParser.json());
 // Enable CORS middleware
 app.use(
   cors({
-    origin: [`http://localhost:${PORT}`, 'http://localhost:3000'],
+    origin: [`${process.env.BACKEND_URL}`, `${process.env.FRONTEND_URL}`],
     credentials: true
   })
 );
@@ -60,7 +60,7 @@ const server = app.listen(
 app.use(
   helmet.contentSecurityPolicy({
     directives: {
-      "frame-ancestors": ["'self'", `http://localhost:${PORT}`, "http://localhost:3000"],
+      "frame-ancestors": ["'self'", `${process.env.BACKEND_URL}`, `${process.env.FRONTEND_URL}`],
     },
   })
 );
