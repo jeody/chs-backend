@@ -78,7 +78,7 @@ const addMember = asyncHandler(async (req, res) => {
 const addNewMember = asyncHandler(async (req, res) => {
 
     try {
-      const {id, rank, name, first_name, middle_name, last_name, suffix, afpsn} = req.body;
+      const {rank, first_name, middle_name, last_name, suffix, afpsn} = req.body;
 
       //   Validation
       if (!rank || !first_name || !last_name || !afpsn) {
@@ -90,7 +90,6 @@ const addNewMember = asyncHandler(async (req, res) => {
       const member = await Member.create({
             user: req.user.id,
             rank,
-            name,
             first_name,
             middle_name,
             last_name,
@@ -120,6 +119,19 @@ const getMember = asyncHandler(async (req, res) => {
   res.status(200).json(member);
 });
 
+// Get memberEduc
+const getMemberEduc = asyncHandler(async (req, res) => {
+  const member = await Member.findById(req.params.id).sort('-createdAt');
+  // if member doesnt exist
+  if (!member) {
+    res.status(404);
+    throw new Error('Member ID not found');
+  }
+  const educationArray = member.education || [];
+
+  res.status(200).json(educationArray);
+});
+
 // Update Member
 const updateMember = asyncHandler(async (req, res) => {
   const {
@@ -134,6 +146,7 @@ const updateMember = asyncHandler(async (req, res) => {
     designation,
     reserve_unit,
     date_commission,
+    build,
     authority,
     date_incorporated,
     date_retired,
@@ -148,6 +161,7 @@ const updateMember = asyncHandler(async (req, res) => {
     effec_date_unit,
     unitAssignmentAuthority,
     reservist_status,
+    military_status,
     afos,
     mobilization_unit,
     job,
@@ -155,16 +169,6 @@ const updateMember = asyncHandler(async (req, res) => {
     busi_number,
     phone,
     email_add,
-    street,
-    barangay,
-    barangayId,
-    postalCode,
-    city,
-    cityId,
-    province,
-    provinceId,
-    region,
-    regionId,
     sex,
     marital_status,
     nationality,
@@ -182,6 +186,7 @@ const updateMember = asyncHandler(async (req, res) => {
     size_bda,
     scars,
     tin,
+    philhealth,
     spoken_dialects,
     gsis,
     skills,
@@ -193,10 +198,34 @@ const updateMember = asyncHandler(async (req, res) => {
     age,
     rank_code,
     reserveGroup,
-    bos
+    bos,
+    elementary,
+    elementary_school,
+    elementary_location,
+    elementary_year,
+    elementary_completed,
+    secondary,
+    secondary_school,
+    secondary_location,
+    secondary_year,
+    secondary_completed,
+    tertiary,
+    tertiary_school,
+    tertiary_location,
+    tertiary_year,
+    tertiary_completed,
+    masteral,
+    masteral_school,
+    masteral_location,
+    masteral_year,
+    masteral_completed,
+    post_graduate,
+    post_graduate_school,
+    post_graduate_location,
+    post_graduate_year,
+    post_graduate_completed
   } = req.body;
 
-  const address = `${street}` + (barangay ? `, ${barangay}` : '') + (city ? `, ${city}` : '') + (province ? `, ${province}` : '') + (postalCode ? `, ${postalCode}` : '');
   const { id } = req.params;
   const member = await Member.findById(id);
 
@@ -238,6 +267,7 @@ const updateMember = asyncHandler(async (req, res) => {
       designation,
       reserve_unit,
       date_commission,
+      build,
       authority,
       date_incorporated,
       date_retired,
@@ -252,6 +282,8 @@ const updateMember = asyncHandler(async (req, res) => {
       effec_date_unit,
       unitAssignmentAuthority,
       reservist_status,
+      military_status,
+      philhealth,
       afos,
       mobilization_unit,
       job,
@@ -259,17 +291,6 @@ const updateMember = asyncHandler(async (req, res) => {
       busi_number,
       phone,
       email_add,
-      street,
-      barangay,
-      barangayId,
-      postalCode,
-      city,
-      cityId,
-      province,
-      provinceId,
-      region,
-      regionId,
-      address,
       sex,
       marital_status,
       nationality,
@@ -299,7 +320,32 @@ const updateMember = asyncHandler(async (req, res) => {
       age,
       rank_code,
       reserveGroup,
-      bos
+      bos,
+      elementary,
+      elementary_school,
+      elementary_location,
+      elementary_year,
+      elementary_completed,
+      secondary,
+      secondary_school,
+      secondary_location,
+      secondary_year,
+      secondary_completed,
+      tertiary,
+      tertiary_school,
+      tertiary_location,
+      tertiary_year,
+      tertiary_completed,
+      masteral,
+      masteral_school,
+      masteral_location,
+      masteral_year,
+      masteral_completed,
+      post_graduate,
+      post_graduate_school,
+      post_graduate_location,
+      post_graduate_year,
+      post_graduate_completed
     },
     {
       new: true,
@@ -3517,7 +3563,77 @@ const updateMemberDerogatory = asyncHandler(async (req, res) => {
 
 });
 
+// deleteMember 
+const deleteMember = asyncHandler(async (req, res) => {
+  const member = await Member.findById(req.params.id);
+
+  if (!member) {
+    res.status(404);
+    throw new Error('Member not found');
+  }
+
+  await member.deleteOne();
+  res.status(200).json({
+    message: 'Member deleted successfully'
+  });
+});
+
+// changeMemberAddress
+const changeMemberAddress = asyncHandler(async (req, res) => {
+  const {
+    street,
+    barangay,
+    barangayId,
+    postalCode,
+    city,
+    cityId,
+    province,
+    provinceId,
+    region,
+    regionId,
+    countryCode,
+    country
+  } = req.body;
+
+  const address = `${street}` + (barangay ? `, ${barangay}` : '') + (city ? `, ${city}` : '') + (province ? `, ${province}` : '') + (postalCode ? `, ${postalCode}` : '') + (country ? ` ${country}` : '');
+  const { id } = req.params;
+  const member = await Member.findById(id);
+
+  // if member doesnt exist
+  if (!member) {
+    res.status(404);
+    throw new Error('Member not found');
+  }
+
+  // Update Member
+  const updatedAddress = await Member.findByIdAndUpdate(
+    { _id: id },
+    {
+      street,
+      barangay,
+      barangayId,
+      postalCode,
+      city,
+      cityId,
+      province,
+      provinceId,
+      region,
+      regionId,
+      countryCode,
+      country,
+      address
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+
+  res.status(200).json(updatedAddress);
+});  
+
 module.exports = {
+  changeMemberAddress,
   addMember,
   getMember,
   updateMember,
@@ -3600,5 +3716,7 @@ module.exports = {
   deleteReservist,
   addNewMember,
   updateMemberDerogatory,
-//   deleteMember,
+  deleteMember,
+  changeMemberAddress,
+  getMemberEduc,
 };

@@ -10,7 +10,7 @@ const permitValidate = (images) => {
     return { error: 'Send only 1 pdf file!' };
   }
   for (let image of imagesTable) {
-    if (image.size > 1048576) return { error: 'Size too large (above 1 MB)' };
+    if (image.size > 3145728) return { error: 'Size too large (above 3 MB)' };
 
     const filetypes = /pdf/;
     const mimetype = filetypes.test(image.mimetype);

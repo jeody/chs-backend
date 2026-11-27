@@ -51,6 +51,11 @@ const memberSchema = new mongoose.Schema(
             type: String,
             trim: true
         },
+        ranking: {
+            type: Number,
+            required: true,
+            default: 0
+        },
         afpsn: {
             type: String
         },
@@ -326,6 +331,9 @@ const memberSchema = new mongoose.Schema(
         reservist_status: {
             type: String
         },
+        military_status: {
+            type: String
+        },
         mobilization_unit: {
             type: String
         },
@@ -575,7 +583,7 @@ const memberSchema = new mongoose.Schema(
         userDesignation: [{
             so_Number: { type: String },
             unitDesignation: { type: String },
-            date_start: { type: Date },
+            date_start: { type: String },
             date_end: { type: String },
             designation_id: { type: Number },
             user_id: { type: Number },
@@ -785,7 +793,32 @@ const memberSchema = new mongoose.Schema(
         },
         bos: {
             type: String
-        }
+        },
+        elementary: { type: String },
+        elementary_school: { type: String },
+        elementary_location: { type: String },
+        elementary_year: { type: String },
+        elementary_completed: { type: Boolean, required: true, default: false },
+        secondary: { type: String },
+        secondary_school: { type: String },
+        secondary_location: { type: String },
+        secondary_year: { type: String },
+        secondary_completed: { type: Boolean, required: true, default: false },
+        tertiary: { type: String },
+        tertiary_school: { type: String },
+        tertiary_location: { type: String },
+        tertiary_year: { type: String },
+        tertiary_completed: { type: Boolean, required: true, default: false },
+        masteral: { type: String },
+        masteral_school: { type: String },
+        masteral_location: { type: String },
+        masteral_year: { type: String },
+        masteral_completed: { type: Boolean, required: true, default: false },
+        post_graduate: { type: String },
+        post_graduate_school: { type: String },
+        post_graduate_location: { type: String },
+        post_graduate_year: { type: String },
+        post_graduate_completed: { type: Boolean, required: true, default: false },
     },
     {
         timestamps: true

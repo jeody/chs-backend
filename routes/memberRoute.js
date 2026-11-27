@@ -5,6 +5,7 @@ const { protect, adminOnly } = require('../middleware/authMiddleware');
 const {
   addMember,
   getMember,
+  getMemberEduc,
   updateMember,
   photoUpload,
   updateMemberEduc,
@@ -85,12 +86,15 @@ const {
   deleteReservist,
   addNewMember,
   updateMemberDerogatory,
-//   deleteMember,
+  deleteMember,
+  changeMemberAddress,
 } = require('../controllers/memberController');
 
 router.post('/', protect, addMember);
+router.delete('/deleteMember/:id', protect, deleteMember);
 router.post('/addReservist', protect, addReservist);
 router.get('/getMember/:id', protect, getMember);
+router.get('/getMemberEduc/:id', protect, getMemberEduc);
 router.patch('/:id', protect, updateMember);
 router.patch('/updateMemberEduc/:id', protect, updateMemberEduc);
 router.post('/photoUpload', protect, photoUpload);
@@ -170,6 +174,7 @@ router.get('/getMembers', protect, adminOnly, getMembers);
 router.delete('/deleteReservist/:id', protect, adminOnly, deleteReservist);
 router.post('/addNewMember', protect, adminOnly, addNewMember);
 router.patch('/updateMemberDerogatory/:id', protect, updateMemberDerogatory);
+router.patch('/changeMemberAddress/:id', protect, changeMemberAddress);
 // router.get('/getApplicants', protect, psychometricianOnly, getApplicants);
 
 module.exports = router;
